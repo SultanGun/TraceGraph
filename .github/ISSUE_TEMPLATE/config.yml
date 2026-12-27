@@ -1,0 +1,12 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/SultanGun/TraceGraph/blob/master/SECURITY.md
+    about: Do not disclose security vulnerabilities in public issues. Read SECURITY.md first.
+  - name: Documentation & Architecture Guides
+    url: https://github.com/SultanGun/TraceGraph/tree/master/docs
+    about: Review architecture, data model, and threat model documentation before opening an issue.
+  # Note for repository administrators:
+  # GitHub Discussions is currently disabled on SultanGun/TraceGraph (has_discussions: false).
+  # Once Discussions is enabled in repository settings, add a contact link to:
+  #   https://github.com/SultanGun/TraceGraph/discussions

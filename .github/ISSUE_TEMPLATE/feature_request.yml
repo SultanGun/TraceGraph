@@ -1,0 +1,38 @@
+name: Feature Request
+description: Propose a new defensive capability, collector improvement, or CLI/UX enhancement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TraceGraph is focused on authorized, defensive, evidence-first OSINT infrastructure analysis.
+        Please avoid proposing active scanning, exploitation, credential attacks, or speculative attribution features.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem, workflow gap, or limitation does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed Outcome
+      description: Describe the desired behavior, CLI syntax, or data-model outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence_scope
+    attributes:
+      label: Evidence-First & Defensive Scope Considerations
+      description: How does this preserve provenance (`observed_at` vs `ingested_at`), investigation isolation, offline testability, and safe network bounds?
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Optional notes on other approaches or workarounds.
+    validations:
+      required: false

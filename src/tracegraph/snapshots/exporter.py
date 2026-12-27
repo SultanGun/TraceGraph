@@ -7,6 +7,7 @@ from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
 
+import tracegraph
 from tracegraph.snapshots.models import ChangeType, SnapshotDiffResult
 
 
@@ -206,7 +207,7 @@ def format_diff_markdown(diff: SnapshotDiffResult) -> str:
         ),
         "",
         "---",
-        "_Report produced by TraceGraph v0.3.0 Evidence Graph Engine_",
+        f"_Report produced by TraceGraph v{tracegraph.__version__} Evidence Graph Engine_",
     ])
 
     return "\n".join(lines)

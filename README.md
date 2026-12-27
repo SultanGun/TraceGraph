@@ -8,7 +8,7 @@ Conventional OSINT and reconnaissance tools frequently aggregate external data w
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![Status](https://img.shields.io/badge/status-v0.3.0--alpha-orange.svg)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/status-v0.3.2--alpha-orange.svg)](CHANGELOG.md)
 [![CI](https://github.com/SultanGun/TraceGraph/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanGun/TraceGraph/actions/workflows/ci.yml)
 
 ---
@@ -81,16 +81,33 @@ flowchart TD
 
 ### Setup
 
-Clone the repository and install TraceGraph in editable mode:
+Clone the repository, create a virtual environment, and install TraceGraph in editable mode:
 
 ```bash
-git clone https://github.com/tracegraph/tracegraph.git
-cd tracegraph
+git clone https://github.com/SultanGun/TraceGraph.git
+cd TraceGraph
+```
 
+Create and activate a virtual environment:
+
+- **Linux / macOS:**
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  ```
+- **Windows PowerShell:**
+  ```powershell
+  python -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+  ```
+
+Install the package (standard or development extras including `pytest`, `pytest-cov`, and `ruff`):
+
+```bash
 # Standard installation
 pip install -e .
 
-# Development installation (includes pytest, pytest-cov, ruff)
+# Development installation
 pip install -e ".[dev]"
 ```
 
@@ -161,7 +178,7 @@ Verify the cryptographic SHA-256 content digest of your snapshot:
 tracegraph snapshot show <SNAPSHOT_1_ID> --verify
 ```
 
-*(TraceGraph supports unique 8-character ID prefixes such as `snap-a1b2c3d4` or full UUIDs).*
+*(Snapshots use standard UUIDv4 identifiers, and `snapshot list` displays 8-character prefixes. Both `snapshot show` and `snapshot diff` accept full UUIDs or unique prefixes of at least 8 characters, such as `f1894464`.)*
 
 ### Step 5: Collect Additional Evidence
 
@@ -229,7 +246,13 @@ TraceGraph strictly distinguishes between **synthetic offline fixtures** and **r
 
 ### 1. `mock_dns` (Synthetic / Offline)
 - **Purpose:** Fully deterministic test collector for reproducible demos, unit testing, and offline verification without network access.
-- **Output:** Synthesizes `A`, `AAAA`, `MX`, and `NS` records for `example.com` subdomains with explicit `synthetic://mock-dns/<target>` provenance.
+- **Built-in Fixtures (`DEFAULT_MOCK_FIXTURES`):**
+  - `example.com`: Synthesizes `A`, `AAAA`, and `NS` records.
+  - `sub.example.com`: Synthesizes `A` and `CNAME` records.
+  - `empty.test`, `empty-domain.test`, and unrecognized domains: Deterministic `EMPTY` status.
+  - `timeout.test`, `slow-dns.test`: Simulated `TIMEOUT` error state.
+  - `failure.test`, `servfail.test`: Simulated `FAILED` (`SERVFAIL`) error state.
+- **Provenance:** Records explicit `synthetic://mock-dns/<target>` source references.
 - **Command:**
   ```bash
   tracegraph collect example.com --collector mock_dns
@@ -325,7 +348,7 @@ Every commit and pull request targeting `master` is automatically validated on G
 
 ## 🚧 Current Alpha Status & Limitations
 
-TraceGraph is currently in active **v0.3.0-alpha** release. While the core evidence models, storage architecture, and diff engines are stable and thoroughly tested, users should note the following current boundaries:
+TraceGraph is currently in active **v0.3.2-alpha** release. While the core evidence models, storage architecture, and diff engines are stable and thoroughly tested, users should note the following current boundaries:
 
 - **Single-Node Local Storage:** Built on local SQLite. Distributed databases or multi-user synchronized backends are not currently supported.
 - **CLI Interface:** Operational workflows are command-line driven. No graphical interface, web dashboard, or REST API server is currently provided.
@@ -342,17 +365,18 @@ TraceGraph is engineered strictly for authorized security assessments, defensive
 1. **Explicit Scope Authorization:** Only collect telemetry against domains, subnets, and infrastructure assets you own or have explicit, documented authorization to assess.
 2. **Passive & Controlled Probing:** TraceGraph does not perform active vulnerability exploitation, denial-of-service tests, port scanning, or intrusive brute-forcing.
 3. **Data Privacy & Compliance:** Investigators are responsible for ensuring that all collected infrastructure telemetry complies with applicable regional privacy and data protection frameworks.
+4. **Threat Model & Residual Security Risks:** TraceGraph enforces scope checks, IP/CIDR SSRF guards, HTTPS-only RIR redirects, and 512 KB streaming limits, but does **not** completely eliminate SSRF or DNS-rebinding risks because `httpx` relies on OS DNS resolution at socket connect time. Review [Threat Model & Defensive Boundaries](docs/threat-model.md) for trust boundaries, bootstrap dependencies, and residual risks.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions to TraceGraph are welcome! Please adhere to our development standards:
+Contributions to TraceGraph are welcome! Please read the [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request. Key expectations include:
 
-1. **Branch Strategy:** Work on dedicated feature branches (`feat/<feature-name>`, `fix/<bug-name>`, `audit/<audit-focus>`).
-2. **Evidence Preservation:** Architectural changes must never violate the evidence-first invariant. Relationships must always link to supporting observations.
-3. **Test-Driven Changes:** All code changes must be accompanied by relevant unit and integration tests in `tests/`.
-4. **Code Quality:** Ensure all tests pass and code adheres to formatting rules before submitting pull requests:
+1. **Branch Strategy:** Work on dedicated feature branches (`feat/<feature-name>`, `fix/<bug-name>`, `docs/<topic>`).
+2. **Evidence Preservation:** Architectural changes must never violate the evidence-first invariant, investigation isolation, or snapshot determinism.
+3. **Offline Tests:** All code changes must include deterministic, offline tests in `tests/` (never probe external targets in the test suite).
+4. **Code Quality:** Ensure Ruff and pytest pass before submitting pull requests:
    ```bash
    ruff check .
    pytest
@@ -362,10 +386,13 @@ Contributions to TraceGraph are welcome! Please adhere to our development standa
 
 ## 📚 Documentation & License
 
-For in-depth architectural and design documentation:
+For in-depth architectural, governance, and security documentation:
 - [Architecture & Design Principles](docs/architecture.md)
 - [Evidence Data Model & Schema](docs/data-model.md)
 - [Threat Model & Defensive Boundaries](docs/threat-model.md)
+- [Security Policy](SECURITY.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Release Changelog](CHANGELOG.md)
 
 Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.

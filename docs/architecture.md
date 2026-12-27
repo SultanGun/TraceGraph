@@ -73,7 +73,7 @@ Future machine learning and agentic workflows must interact with TraceGraph thro
 
 ### 3.1 CLI Layer (`src/tracegraph/cli/`)
 Built with Typer and Rich. Exposes high-level commands:
-- `tracegraph version`: Reports installed version (`v0.3.0-alpha`).
+- `tracegraph version`: Reports installed version (e.g., `v0.3.2-alpha`).
 - `tracegraph init`: Bootstraps local workspace and database with idempotency safeguards and auto-migration.
 - `tracegraph status`: Inspects database connectivity, foreign-key enforcement, schema version, and total snapshot count.
 - `tracegraph investigate new <name> [--scope <scope>]`: Registers an investigation scope boundary.

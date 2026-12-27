@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tracegraph"
-version = "0.3.0a1"
+version = "0.3.2a0"
 description = "Local-first, evidence-first OSINT infrastructure intelligence platform"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -38,6 +38,12 @@ dev = [
     "pytest-cov>=4.0.0",
     "ruff>=0.1.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/SultanGun/TraceGraph"
+Repository = "https://github.com/SultanGun/TraceGraph"
+Issues = "https://github.com/SultanGun/TraceGraph/issues"
+Changelog = "https://github.com/SultanGun/TraceGraph/blob/master/CHANGELOG.md"
 
 [project.scripts]
 tracegraph = "tracegraph.cli.main:app"

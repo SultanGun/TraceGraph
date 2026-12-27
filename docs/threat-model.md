@@ -122,7 +122,7 @@ TraceGraph is a defensive OSINT infrastructure intelligence platform designed fo
 1. **DNS Rebinding in Standard HTTP Client:**
    While TraceGraph validates hostnames against allowlists and validates IP literals before connection, standard user-space HTTP clients (such as HTTPX) rely on the operating system resolver during socket connect. An authorized host whose DNS records are maliciously poisoned or dynamically changed between lookup and socket creation cannot be completely mitigated without custom TCP transport socket-level IP pinning.
 2. **Bootstrap Availability:**
-   TraceGraph defaults to the ARIN RFC 7484 bootstrap endpoint. If this endpoint is unreachable or returning HTTP 5xx errors, lookups will fail gracefully with a timeout or network error rather than silent data corruption. Operators should configure alternative or local mirror endpoints via `--bootstrap-url` in restricted enterprise networks.
+   TraceGraph defaults to the ARIN RFC 7484 bootstrap endpoint (`https://rdap.arin.net/registry/ip`). If this endpoint is unreachable or returning HTTP 5xx errors, lookups will fail gracefully with a timeout or network error rather than silent data corruption. Alternative or local mirror endpoints can be configured programmatically via `RDAPCollector(bootstrap_url=...)` in Python; exposing a `--bootstrap-url` flag on `tracegraph collect` is planned as a future CLI enhancement.
 3. **Unrestricted Scope Flag (`*`):**
    Investigations created with `--scope "*"` or legacy v0.1 migrations explicitly permit collection against any public target. Operators must exercise caution to ensure investigations are scoped to authorized assets. Target SSRF and private IP protections remain enforced even under unrestricted scope.
 

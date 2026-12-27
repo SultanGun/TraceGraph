@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.2-alpha] - 2026-12-27
+
+### Added
+- **Open-Source Community & Security Governance:**
+  - Added `SECURITY.md` defining supported alpha release coverage, disclosure rules, and GitHub advisory configuration requirements.
+  - Added `CONTRIBUTING.md` covering Python/venv setup, Ruff and pytest checks, branch/commit conventions, and evidence-first / isolation / determinism invariants.
+  - Added `CODE_OF_CONDUCT.md` (Contributor Covenant v2.1) with explicit maintainer contact configuration notes.
+  - Added `.github/ISSUE_TEMPLATE/` (`bug_report.yml`, `feature_request.yml`, `config.yml`) and `.github/pull_request_template.md`.
+- **Package Metadata:**
+  - Added `[project.urls]` (`Homepage`, `Repository`, `Issues`, `Changelog`) in `pyproject.toml`.
+
+### Changed
+- **Release Version Alignment:**
+  - Updated package version to `0.3.2-alpha` (`0.3.2a0` in `pyproject.toml`) across `src/tracegraph/__init__.py`, `README.md`, `docs/architecture.md`, and `src/tracegraph/snapshots/exporter.py` (which now reads `tracegraph.__version__`).
+- **Documentation Accuracy (`README.md`, `docs/threat-model.md`):**
+  - Corrected repository clone URL to `https://github.com/SultanGun/TraceGraph.git`.
+  - Added Linux/macOS and Windows PowerShell virtual environment setup instructions.
+  - Corrected snapshot ID prefix note (plain UUIDv4 prefixes of at least 8 characters, without a `snap-` prefix).
+  - Aligned `mock_dns` documentation with `DEFAULT_MOCK_FIXTURES` (`A`, `AAAA`, `NS`, and `CNAME` fixtures plus `EMPTY`, `TIMEOUT`, and `FAILED` targets).
+  - Updated `docs/threat-model.md` to document Python `RDAPCollector(bootstrap_url=...)` configuration and clarify that `--bootstrap-url` CLI exposure is a planned future enhancement.
+  - Added pointer from `README.md` to `docs/threat-model.md` and documented residual DNS-rebinding risk.
+- Verified 129 passing tests and clean Ruff checks.
+
+## [0.3.1-alpha] - 2026-10-30
+
+### Fixed
+- **Investigation ID Prefix Resolution:** Added support for resolving investigations by unique UUID prefixes of at least 8 characters across `investigate show`, `report`, `collect`, `snapshot create`, and `snapshot list`, rejecting ambiguous prefixes explicitly via `AmbiguousInvestigationError`.
+- **Windows Quick Start Compatibility:** Replaced Unix backslash line continuations in `README.md` with single-line cross-platform commands and updated GitHub Actions badge URLs.
+
 ## [0.3.0-alpha] - 2026-10-27
 
 ### Added
