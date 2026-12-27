@@ -36,7 +36,11 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-**Maintainer Configuration Notice:** A dedicated private Code of Conduct enforcement contact address has **not yet been configured** for `SultanGun/TraceGraph`. Repository administrators must configure and publish a verified maintainer contact method in this section before private conduct reports can be received directly.
+Reports of abusive, harassing, or otherwise unacceptable behavior
+can be sent privately to: Sulfat2009@gmail.com
+
+Please include relevant context and evidence. All reports will be
+handled confidentially and reviewed fairly.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement once a contact channel is published here. All complaints will be reviewed and investigated promptly and fairly.
 
